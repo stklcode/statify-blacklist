@@ -24,8 +24,8 @@ jobs:
           composer test
           sed -i "s#<file name=\"${GITHUB_WORKSPACE}#<file name=\"/github/workspace#g" tests-clover.xml
       - name: Analyze with SonarCloud
-        if: matrix.php == '8.2' && env.SONAR_TOKEN != ''
-        uses: sonarsource/sonarqube-scan-action@v8
+        if: matrix.php == '8.4' && env.SONAR_TOKEN != ''
+        uses: sonarsource/sonarqube-scan-action@v9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -47,7 +47,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer
       - name: Install
         run: composer install --no-interaction

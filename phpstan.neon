@@ -6,5 +6,3 @@ parameters:
   ignoreErrors:
     - message: '/^Constant STATIFYBLACKLIST_BASE not found\.$/'
       path: inc/
-    - message: '/^Parameter \#1 \$text of function esc_attr expects string, int given\.$/'
-      path: inc/class-statifyblacklist-settings.php
